@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGIA | El poder de ser tú</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #FFF9F5;
+  color: #541E35;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #541E35;
+  color: #F8E4E9;
+  padding: 35px 20px;
+  text-align: center;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  letter-spacing: 10px;
+  margin: 0;
+}
+h2, h3 { font-family: Georgia, serif; }
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px #541e3510;
+}
+button, .upload {
+  display: block;
+  background: #541E35;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 15px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #D9A9BC;
+  border-radius: 10px;
+  margin: 8px 0 15px;
+  font-size: 16px;
+}
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+.result {
+  background: #F8E4E9;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+small {
+  color: #805469;
+  line-height: 1.5;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>REGIA</h1>
+  <p><i>El poder de ser tú.</i></p>
+  <small style="color:#F8E4E9">
+    PERSONAL STYLE INTELLIGENCE
+  </small>
+</header>
+
+<main>
+
+<section class="card">
+  <small>REGIA BODY · 0.4 BETA</small>
+  <h2>Descubre tu esencia</h2>
+  <p>Conoce tus proporciones y encuentra un estilo que te represente.</p>
+</section>
+
+<section class="card">
+  <h2>Escaneo corporal</h2>
+  <p>Sube una fotografía de frente, de cuerpo completo y con buena iluminación.</p>
+
+  <label class="upload" for="photo">
+    Seleccionar fotografía
+  </label>
+
+  <input type="file" id="photo"
+    accept="image/*" hidden
+    style="display:none">
+
+  <canvas id="canvas" hidden></canvas>
+
+  <div id="scanResult" class="result" hidden></div>
+
+  <p><small>
+    Tu fotografía se procesa en tu dispositivo.
+    No se guarda en una base de datos.
+    El escaneo detecta puntos corporales,
+    no medidas exactas.
+  </small></p>
+</section>
+
+<section class="card">
+  <h2>Mis proporciones</h2>
+
+  <label>Estatura (cm)</label>
+  <input id="height" type="number" placeholder="158">
+
+  <label>Busto (cm)</label>
+  <input id="bust" type="number" placeholder="120">
+
+  <label>Cintura (cm)</label>
+  <input id="waist" type="number" placeholder="90">
+
+  <label>Cadera (cm)</label>
+  <input id="hips" type="number" placeholder="123">
+
+  <h2>Mi ADN de estilo</h2>
+
+  <label>Estética preferida</label>
+  <select id="style">
+    <option>Baddie y moderna</option>
+    <option>Elegante y femenina</option>
+    <option>Glamour</option>
+    <option>Minimalista</option>
+    <option>Gótica</option>
+    <option>Casual</option>
+    <option>Romántica</option>
+    <option>Streetwear</option>
+  </select>
+
+  <label>Ocasión</label>
+  <select id="occasion">
+    <option>Oficina</option>
+    <option>Fiesta</option>
+    <option>Casual</option>
+    <option>Cita</option>
+    <option>Deportivo</option>
+  </select>
+
+  <button onclick="analyze()">
+    Descubrir mi perfil REGIA
+  </button>
+
+  <div id="result" class="result" hidden></div>
+</section>
+
+</main>
+
+<footer>
+  REGIA © 2026 · El poder de ser tú.
+  <br>Versión experimental 0.4
+</footer>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const scan = document.getElementById("scanResult");
+
+let pose;
+
+try {
+  pose = new Pose({
+    locateFile: file =>
+      "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/" + file
+  });
+
+  pose.setOptions({
+    modelComplexity: 1,
+    smoothLandmarks: false,
+    enableSegmentation: false,
+    minDetectionConfidence: 0.5
+  });
+
+  pose.onResults(results => {
+    canvas.width = results.image.width;
+    canvas.height = results.image.height;
+
+    ctx.drawImage(results.image, 0, 0);
+
+    if (!results.poseLandmarks) {
+      scan.textContent =
+        "No pudimos detectar tu postura. Prueba otra fotografía.";
+      return;
+    }
+
+    const p = results.poseLandmarks;
+
+    drawConnectors(ctx, p, POSE_CONNECTIONS, {
+      color: "#F8E4E9",
+      lineWidth: 3
+    });
+
+    drawLandmarks(ctx, p, {
+      color: "#541E35",
+      lineWidth: 1,
+      radius: 3
+    });
+
+    const visible = i =>
+      (p[i].visibility || 0) > 0.6 &&
+      p[i].x > 0 && p[i].x < 1 &&
+      p[i].y > 0 && p[i].y < 1;
+
+    const complete =
+      [11,12,23,24,25,26,27,28].every(visible);
+
+    scan.textContent = complete
+      ? "Escaneo completado. Detectamos hombros, caderas y piernas. Introduce tus medidas para completar el análisis."
+      : "Escaneo parcial. Algunas zonas corporales no son visibles. Recomendamos una fotografía de cuerpo completo.";
+  });
+
+} catch (error) {
+  scan.hidden = false;
+  scan.textContent =
+    "El escáner no está disponible. Puedes continuar con tus medidas.";
+}
+
+document.getElementById("photo")
+.addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  scan.hidden = false;
+  scan.textContent = "Analizando fotografía...";
+
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+
+  image.onload = async () => {
+    canvas.hidden = false;
+
+    try {
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      ctx.drawImage(image, 0, 0);
+
+      if (!pose) throw new Error("Escáner no disponible");
+
+      await pose.send({image: image});
+
+    } catch (error) {
+      scan.textContent =
+        "No fue posible completar el escaneo. Puedes utilizar el análisis manual.";
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  image.onerror = () => {
+    scan.textContent = "No se pudo abrir la fotografía.";
+    URL.revokeObjectURL(url);
+  };
+
+  image.src = url;
+});
+
+function analyze() {
+  const height = Number(document.getElementById("height").value);
+  const b = Number(document.getElementById("bust").value);
+  const w = Number(document.getElementById("waist").value);
+  const h = Number(document.getElementById("hips").value);
+  const style = document.getElementById("style").value;
+  const occasion = document.getElementById("occasion").value;
+  const result = document.getElementById("result");
+
+  result.hidden = false;
+
+  if (
+    height < 100 || height > 230 ||
+    [b,w,h].some(v => !Number.isFinite(v) || v < 30 || v > 300)
+  ) {
+    result.textContent = "Introduce medidas válidas en centímetros.";
+    return;
+  }
+
+  let shape;
+  let advice;
+
+  if (h > b * 1.08) {
+    shape = "Triángulo";
+    advice = "Prueba pantalones rectos, escotes cuadrados y tops estructurados.";
+  } else if (b > h * 1.08) {
+    shape = "Triángulo invertido";
+    advice = "Experimenta con pantalones amplios y faldas con movimiento.";
+  } else if (w <= Math.min(b,h) * 0.78) {
+    shape = "Reloj de arena";
+    advice = "Prueba prendas entalladas, tiros altos y cortes con cintura definida.";
+  } else {
+    shape = "Silueta equilibrada";
+    advice = "Experimenta con capas, cortes diagonales y prendas estructuradas.";
+  }
+
+  const looks = {
+    "Oficina": "Chaleco entallado, pantalón sastre y zapatos de punta fina.",
+    "Fiesta": "Top estructurado, pantalón negro amplio y accesorios metálicos.",
+    "Casual": "Jeans de tiro alto, top ajustado y zapatillas.",
+    "Cita": "Vestido asimétrico, bolso pequeño y accesorios delicados.",
+    "Deportivo": "Leggings cómodos, camiseta deportiva y zapatillas."
+  };
+
+  result.innerHTML = `
+    <small>TU PERFIL REGIA</small>
+    <h2>${shape}</h2>
+    <p>${advice}</p>
+    <h3>Tu estilo</h3>
+    <p>${style}</p>
+    <h3>Look de ${occasion}</h3>
+    <p>${looks[occasion]}</p>
+    <small>
+      Clasificación orientativa basada en medidas manuales.
+      Recomendaciones experimentales por ocasión.
+    </small>
+  `;
+}
+</script>
+
+</body>
+</html>
