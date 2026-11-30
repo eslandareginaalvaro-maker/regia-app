@@ -4,345 +4,805 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REGIA | El poder de ser tú</title>
-
+<title>REGIA — The Mirror</title>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
-
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #FFF9F5;
-  color: #541E35;
-  font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#160f19;
+  --rose:#d9a9bc;
+  --white:#fff9f5;
+  --muted:#b99daf;
+  --accent:#783b60;
 }
-header {
-  background: #541E35;
-  color: #F8E4E9;
-  padding: 35px 20px;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 50% 15%,#392034,var(--bg) 60%);
+  background-attachment:fixed;
+  color:var(--white);
+  font-family:Manrope,Arial,sans-serif;
+  min-height:100vh;
 }
-h1 {
-  font-family: Georgia, serif;
-  font-size: 42px;
-  letter-spacing: 10px;
-  margin: 0;
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px;
+  max-width:900px;
+  margin:auto;
 }
-h2, h3 { font-family: Georgia, serif; }
-main {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
+.logo{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  letter-spacing:9px;
+  font-size:32px;
 }
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 20px #541e3510;
+.version{
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--rose);
 }
-button, .upload {
-  display: block;
-  background: #541E35;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 16px;
-  width: 100%;
-  font-size: 16px;
-  text-align: center;
-  cursor: pointer;
-  margin-top: 15px;
+main{
+  max-width:680px;
+  margin:auto;
+  padding:10px 22px 120px;
 }
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #D9A9BC;
-  border-radius: 10px;
-  margin: 8px 0 15px;
-  font-size: 16px;
+.screen{display:none}
+.screen.active{
+  display:block;
+  animation:appear .5s ease;
 }
-canvas {
-  width: 100%;
-  height: auto;
-  border-radius: 15px;
-  margin-top: 15px;
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.result {
-  background: #F8E4E9;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 15px;
-  line-height: 1.7;
+.eyebrow{
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--rose);
+  text-transform:uppercase;
 }
-small {
-  color: #805469;
-  line-height: 1.5;
+h1,h2,h3{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  font-size: 12px;
+h1{
+  font-size:48px;
+  line-height:1;
+  margin:18px 0;
+}
+h2{font-size:35px;margin:15px 0}
+h3{font-size:26px;margin:10px 0}
+p{color:var(--muted);line-height:1.7;font-size:14px}
+.center{text-align:center}
+.mirror{
+  position:relative;
+  width:230px;
+  height:370px;
+  margin:28px auto;
+  border-radius:130px 130px 30px 30px;
+  border:1px solid var(--rose);
+  background:linear-gradient(145deg,#ffffff10,#783b6020,#00000030);
+  box-shadow:0 0 40px #d9a9bc20,inset 0 0 40px #d9a9bc15;
+  overflow:hidden;
+}
+.mirror svg{width:100%;height:100%}
+.scanline{
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  background:#ffd9ec;
+  box-shadow:0 0 20px 5px #d9a9bc80;
+  animation:scan 4s ease-in-out infinite;
+}
+@keyframes scan{
+  0%,100%{top:15%}
+  50%{top:85%}
+}
+button,.upload{
+  border:1px solid #d9a9bc60;
+  border-radius:14px;
+  background:linear-gradient(135deg,#783b60,#541e35);
+  color:white;
+  padding:16px;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+  width:100%;
+  display:block;
+  text-align:center;
+  margin-top:12px;
+}
+button:hover{filter:brightness(1.2)}
+.secondary{background:transparent}
+.panel{
+  background:#ffffff07;
+  border:1px solid #d9a9bc25;
+  border-radius:22px;
+  padding:22px;
+  margin:18px 0;
+  backdrop-filter:blur(16px);
+}
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#160f19ee;
+  backdrop-filter:blur(20px);
+  border-top:1px solid #d9a9bc30;
+  display:flex;
+  justify-content:center;
+  padding:12px 4px 18px;
+  z-index:100;
+}
+nav button{
+  background:none;
+  border:none;
+  color:var(--muted);
+  max-width:125px;
+  margin:0;
+  padding:8px 2px;
+  font-size:10px;
+}
+nav button.active{color:#fff9f5}
+nav svg{
+  display:block;
+  width:23px;
+  height:23px;
+  margin:0 auto 7px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d9a9bc40;
+  border-radius:12px;
+  background:#291c24;
+  color:white;
+  font:inherit;
+  margin:8px 0 15px;
+}
+label{font-size:12px;color:var(--rose)}
+.measurements{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+canvas{
+  width:100%;
+  border-radius:18px;
+  margin-top:16px;
+}
+[hidden]{display:none!important}
+.status{
+  padding:14px;
+  border-left:2px solid var(--rose);
+  background:#d9a9bc0c;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin:15px 0;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  width:auto;
+  border-radius:30px;
+  padding:10px 15px;
+  background:transparent;
+  color:var(--muted);
+  margin:0;
+}
+.chip.selected{
+  background:#783b60;
+  color:white;
+  border-color:var(--rose);
+}
+.look-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.look{
+  background:#ffffff08;
+  border:1px solid #d9a9bc25;
+  border-radius:18px;
+  overflow:hidden;
+}
+.look-art{
+  height:180px;
+  background:radial-gradient(ellipse,#543047,#211523);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.look-art svg{height:90%;width:90%}
+.look-info{padding:14px}
+.look-info h3{font-size:23px}
+.look-info p{font-size:11px}
+.look-info button{padding:9px;font-size:11px}
+.feature{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.feature-number{
+  font-family:Georgia,serif;
+  font-size:36px;
+  color:var(--rose);
+}
+.feature p{margin:3px 0}
+.feature h3{margin:0}
+small{color:var(--muted);font-size:10px}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>REGIA</h1>
-  <p><i>El poder de ser tú.</i></p>
-  <small style="color:#F8E4E9">
-    PERSONAL STYLE INTELLIGENCE
-  </small>
+  <div class="logo">REGIA</div>
+  <div class="version">THE MIRROR<br>EDITION 05</div>
 </header>
 
 <main>
 
-<section class="card">
-  <small>REGIA BODY · 0.4 BETA</small>
-  <h2>Descubre tu esencia</h2>
-  <p>Conoce tus proporciones y encuentra un estilo que te represente.</p>
+<section id="home" class="screen active center">
+  <div class="eyebrow">Your intelligent mirror</div>
+
+  <div class="mirror">
+    <svg viewBox="0 0 230 370">
+      <g fill="none" stroke="#d9a9bc" stroke-width="1.3">
+        <ellipse cx="115" cy="54" rx="19" ry="24"/>
+        <path d="M104 78 L102 90 Q76 90 72 108
+        L50 195 L60 200 L85 125
+        Q94 150 83 177 Q67 204 84 235
+        L98 335 L111 335 L115 240
+        L119 335 L132 335 L146 235
+        Q163 204 147 177 Q136 150 145 125
+        L170 200 L180 195 L158 108
+        Q154 90 128 90 L126 78"/>
+        <path d="M76 110 H154 M88 168 H142 M80 214 H150"
+        stroke-dasharray="4 5"/>
+        <path d="M115 90 V335" stroke-dasharray="2 6" opacity=".4"/>
+      </g>
+      <g fill="#fff9f5">
+        <circle cx="76" cy="110" r="3"/>
+        <circle cx="154" cy="110" r="3"/>
+        <circle cx="88" cy="168" r="3"/>
+        <circle cx="142" cy="168" r="3"/>
+        <circle cx="80" cy="214" r="3"/>
+        <circle cx="150" cy="214" r="3"/>
+      </g>
+    </svg>
+    <div class="scanline"></div>
+  </div>
+
+  <h1>Tu reflejo.<br><i>Reinventado.</i></h1>
+  <p>Descubre una forma de vestir que solo podría ser tuya.</p>
+
+  <button onclick="go('body')">ACTIVAR MI ESPEJO</button>
+  <button class="secondary" onclick="go('style')">Explorar mi estilo</button>
+
+  <div class="panel feature" onclick="go('body')">
+    <div class="feature-number">01</div>
+    <div style="text-align:left">
+      <h3>Mirror Scan</h3>
+      <p>Conoce tus proporciones.</p>
+    </div>
+  </div>
+
+  <div class="panel feature" onclick="go('style')">
+    <div class="feature-number">02</div>
+    <div style="text-align:left">
+      <h3>Style DNA</h3>
+      <p>Define tu identidad estética.</p>
+    </div>
+  </div>
+
+  <div class="panel feature" onclick="go('muse')">
+    <div class="feature-number">03</div>
+    <div style="text-align:left">
+      <h3>Personal Muse</h3>
+      <p>Encuentra tu próximo look.</p>
+    </div>
+  </div>
+  <small>EL PODER DE SER TÚ.</small>
 </section>
 
-<section class="card">
-  <h2>Escaneo corporal</h2>
-  <p>Sube una fotografía de frente, de cuerpo completo y con buena iluminación.</p>
+<section id="body" class="screen">
+  <div class="eyebrow">01 / Body intelligence</div>
+  <h1>Mirror Scan</h1>
+  <p>Tu cuerpo es único. Conoce sus proporciones sin comparaciones.</p>
 
-  <label class="upload" for="photo">
-    Seleccionar fotografía
-  </label>
+  <div class="panel">
+    <h3>Activa el escáner</h3>
+    <p>Selecciona una fotografía de cuerpo completo, de frente y con buena iluminación.</p>
+    <label class="upload" for="photo">SELECCIONAR FOTOGRAFÍA</label>
+    <input id="photo" type="file" accept="image/*" hidden>
+    <canvas id="canvas" hidden></canvas>
+    <div id="scanResult" class="status" hidden></div>
+    <small>Procesamiento local. No guardamos tu fotografía.</small>
+  </div>
 
-  <input type="file" id="photo"
-    accept="image/*" hidden
-    style="display:none">
+  <div class="panel">
+    <h3>Mapa de proporciones</h3>
+    <p>Completa tus medidas para obtener un perfil orientativo.</p>
 
-  <canvas id="canvas" hidden></canvas>
+    <div class="measurements">
+      <div><label>Estatura (cm)</label><input id="height" type="number"></div>
+      <div><label>Busto (cm)</label><input id="bust" type="number"></div>
+      <div><label>Cintura (cm)</label><input id="waist" type="number"></div>
+      <div><label>Cadera (cm)</label><input id="hips" type="number"></div>
+    </div>
 
-  <div id="scanResult" class="result" hidden></div>
-
-  <p><small>
-    Tu fotografía se procesa en tu dispositivo.
-    No se guarda en una base de datos.
-    El escaneo detecta puntos corporales,
-    no medidas exactas.
-  </small></p>
+    <button onclick="analyze()">REVELAR MIS PROPORCIONES</button>
+    <div id="bodyResult" hidden></div>
+  </div>
 </section>
 
-<section class="card">
-  <h2>Mis proporciones</h2>
+<section id="style" class="screen">
+  <div class="eyebrow">02 / Personal identity</div>
+  <h1>Style DNA</h1>
+  <p>No tienes que pertenecer a una sola estética. Construye la tuya.</p>
 
-  <label>Estatura (cm)</label>
-  <input id="height" type="number" placeholder="158">
+  <div class="panel">
+    <h3>Tu universo estético</h3>
+    <p>Selecciona todos los estilos que te representan.</p>
+    <div id="chips" class="chips"></div>
+  </div>
 
-  <label>Busto (cm)</label>
-  <input id="bust" type="number" placeholder="120">
+  <div class="panel">
+    <h3>¿Cómo quieres verte?</h3>
+    <select id="goal">
+      <option>Poderosa y sofisticada</option>
+      <option>Moderna y atrevida</option>
+      <option>Elegante y femenina</option>
+      <option>Natural y relajada</option>
+      <option>Creativa y diferente</option>
+    </select>
 
-  <label>Cintura (cm)</label>
-  <input id="waist" type="number" placeholder="90">
+    <label>Nivel de sensualidad</label>
+    <input id="sensual" type="range" min="0" max="100" value="50">
 
-  <label>Cadera (cm)</label>
-  <input id="hips" type="number" placeholder="123">
+    <label>Nivel de formalidad</label>
+    <input id="formal" type="range" min="0" max="100" value="50">
 
-  <h2>Mi ADN de estilo</h2>
+    <label>Presupuesto</label>
+    <select id="budget">
+      <option>Económico</option>
+      <option>Intermedio</option>
+      <option>Premium</option>
+    </select>
 
-  <label>Estética preferida</label>
-  <select id="style">
-    <option>Baddie y moderna</option>
-    <option>Elegante y femenina</option>
-    <option>Glamour</option>
-    <option>Minimalista</option>
-    <option>Gótica</option>
-    <option>Casual</option>
-    <option>Romántica</option>
-    <option>Streetwear</option>
-  </select>
+    <button onclick="saveDNA()">GUARDAR MI IDENTIDAD</button>
+    <div id="dnaResult" class="status" hidden></div>
+  </div>
+</section>
 
-  <label>Ocasión</label>
-  <select id="occasion">
-    <option>Oficina</option>
-    <option>Fiesta</option>
-    <option>Casual</option>
-    <option>Cita</option>
-    <option>Deportivo</option>
-  </select>
+<section id="muse" class="screen">
+  <div class="eyebrow">03 / Your personal stylist</div>
+  <h1>Personal Muse</h1>
+  <p>Una selección de conjuntos inspirados en tu identidad.</p>
 
-  <button onclick="analyze()">
-    Descubrir mi perfil REGIA
-  </button>
+  <div class="panel">
+    <label>¿Cuál es tu próximo plan?</label>
+    <select id="occasion">
+      <option>Oficina</option>
+      <option>Fiesta</option>
+      <option>Cita</option>
+      <option>Casual</option>
+      <option>Deportivo</option>
+    </select>
+    <button onclick="generateLooks()">CREAR MI SELECCIÓN</button>
+  </div>
+  <div id="lookGrid" class="look-grid"></div>
+</section>
 
-  <div id="result" class="result" hidden></div>
+<section id="favorites" class="screen">
+  <div class="eyebrow">04 / Your private collection</div>
+  <h1>Mi colección</h1>
+  <p>Guarda las combinaciones que más te representan.</p>
+  <div id="favoriteGrid" class="look-grid"></div>
+</section>
+
+<section id="profile" class="screen">
+  <div class="eyebrow">05 / Your universe</div>
+  <h1>Mi identidad</h1>
+  <div class="panel">
+    <label>¿Cómo quieres que te llamemos?</label>
+    <input id="name" placeholder="Tu nombre">
+    <button onclick="saveProfile()">GUARDAR PERFIL</button>
+    <div id="profileResult" class="status"></div>
+  </div>
+  <div class="panel">
+    <h3>Tu privacidad</h3>
+    <p>Las fotografías no se almacenan. Tus preferencias, medidas y favoritos se guardan únicamente en el almacenamiento local de este navegador.</p>
+    <button class="secondary" onclick="clearData()">Eliminar mis datos locales</button>
+  </div>
+  <small>REGIA — THE MIRROR · BETA 0.5</small>
 </section>
 
 </main>
 
-<footer>
-  REGIA © 2026 · El poder de ser tú.
-  <br>Versión experimental 0.4
-</footer>
+<nav>
+  <button data-page="home" class="active" onclick="go('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 10 L12 3 L21 10 V21 H3Z"/></svg>
+    Inicio
+  </button>
+  <button data-page="body" onclick="go('body')">
+    <svg viewBox="0 0 24 24"><path d="M8 3 H3 V8 M16 3 H21 V8 M3 16 V21 H8 M21 16 V21 H16 M3 12 H21"/></svg>
+    Mirror
+  </button>
+  <button data-page="style" onclick="go('style')">
+    <svg viewBox="0 0 24 24"><path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9Z"/></svg>
+    DNA
+  </button>
+  <button data-page="muse" onclick="go('muse')">
+    <svg viewBox="0 0 24 24"><path d="M12 3 V21 M3 12 H21 M5 5 L19 19 M19 5 L5 19"/></svg>
+    Muse
+  </button>
+  <button data-page="favorites" onclick="go('favorites')">
+    <svg viewBox="0 0 24 24"><path d="M12 21 L4 13 C-3 5 7 0 12 7 C17 0 27 5 20 13Z"/></svg>
+    Colección
+  </button>
+  <button data-page="profile" onclick="go('profile')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22 V19 Q4 13 12 13 Q20 13 20 19 V22"/></svg>
+    Perfil
+  </button>
+</nav>
 
 <script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-const scan = document.getElementById("scanResult");
+const $ = id => document.getElementById(id);
 
-let pose;
-
-try {
-  pose = new Pose({
-    locateFile: file =>
-      "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/" + file
-  });
-
-  pose.setOptions({
-    modelComplexity: 1,
-    smoothLandmarks: false,
-    enableSegmentation: false,
-    minDetectionConfidence: 0.5
-  });
-
-  pose.onResults(results => {
-    canvas.width = results.image.width;
-    canvas.height = results.image.height;
-
-    ctx.drawImage(results.image, 0, 0);
-
-    if (!results.poseLandmarks) {
-      scan.textContent =
-        "No pudimos detectar tu postura. Prueba otra fotografía.";
-      return;
-    }
-
-    const p = results.poseLandmarks;
-
-    drawConnectors(ctx, p, POSE_CONNECTIONS, {
-      color: "#F8E4E9",
-      lineWidth: 3
-    });
-
-    drawLandmarks(ctx, p, {
-      color: "#541E35",
-      lineWidth: 1,
-      radius: 3
-    });
-
-    const visible = i =>
-      (p[i].visibility || 0) > 0.6 &&
-      p[i].x > 0 && p[i].x < 1 &&
-      p[i].y > 0 && p[i].y < 1;
-
-    const complete =
-      [11,12,23,24,25,26,27,28].every(visible);
-
-    scan.textContent = complete
-      ? "Escaneo completado. Detectamos hombros, caderas y piernas. Introduce tus medidas para completar el análisis."
-      : "Escaneo parcial. Algunas zonas corporales no son visibles. Recomendamos una fotografía de cuerpo completo.";
-  });
-
-} catch (error) {
-  scan.hidden = false;
-  scan.textContent =
-    "El escáner no está disponible. Puedes continuar con tus medidas.";
+function read(key,fallback){
+  try{
+    return JSON.parse(localStorage.getItem('regia_'+key)) ?? fallback;
+  }catch(e){return fallback}
+}
+function store(key,value){
+  try{
+    localStorage.setItem('regia_'+key,JSON.stringify(value));
+    return true;
+  }catch(e){return false}
 }
 
-document.getElementById("photo")
-.addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
+let profile=read('profile',{});
+let dna=read('dna',{styles:[]});
+let favorites=read('favorites',[]);
+let body=read('body',{});
 
-  scan.hidden = false;
-  scan.textContent = "Analizando fotografía...";
+function go(page){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(page).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+  if(page==='favorites') renderFavorites();
+  if(page==='profile') renderProfile();
+  window.scrollTo(0,0);
+}
 
-  const url = URL.createObjectURL(file);
-  const image = new Image();
+const styles=[
+  'Baddie','Elegante','Glamour','Minimalista',
+  'Gótica','Romántica','Streetwear','Clásica',
+  'Old Money','Creativa','Casual','Deportiva'
+];
 
-  image.onload = async () => {
-    canvas.hidden = false;
+function renderChips(){
+  $('chips').innerHTML='';
+  styles.forEach(style=>{
+    const b=document.createElement('button');
+    b.className='chip'+(dna.styles.includes(style)?' selected':'');
+    b.textContent=style;
+    b.onclick=()=>{
+      dna.styles=dna.styles.includes(style)
+        ?dna.styles.filter(s=>s!==style)
+        :[...dna.styles,style];
+      renderChips();
+    };
+    $('chips').appendChild(b);
+  });
+}
+renderChips();
 
-    try {
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      ctx.drawImage(image, 0, 0);
+function saveDNA(){
+  dna.goal=$('goal').value;
+  dna.sensual=Number($('sensual').value);
+  dna.formal=Number($('formal').value);
+  dna.budget=$('budget').value;
+  const saved=store('dna',dna);
+  $('dnaResult').hidden=false;
+  $('dnaResult').textContent=
+    (saved?'Identidad guardada. ':'Identidad activa en esta sesión. ')+
+    (dna.styles.join(' · ')||'Estilo abierto')+' — '+dna.goal;
+}
 
-      if (!pose) throw new Error("Escáner no disponible");
+function analyze(){
+  const height=Number($('height').value);
+  const b=Number($('bust').value);
+  const w=Number($('waist').value);
+  const h=Number($('hips').value);
+  const out=$('bodyResult');
+  out.hidden=false;
 
-      await pose.send({image: image});
-
-    } catch (error) {
-      scan.textContent =
-        "No fue posible completar el escaneo. Puedes utilizar el análisis manual.";
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  };
-
-  image.onerror = () => {
-    scan.textContent = "No se pudo abrir la fotografía.";
-    URL.revokeObjectURL(url);
-  };
-
-  image.src = url;
-});
-
-function analyze() {
-  const height = Number(document.getElementById("height").value);
-  const b = Number(document.getElementById("bust").value);
-  const w = Number(document.getElementById("waist").value);
-  const h = Number(document.getElementById("hips").value);
-  const style = document.getElementById("style").value;
-  const occasion = document.getElementById("occasion").value;
-  const result = document.getElementById("result");
-
-  result.hidden = false;
-
-  if (
-    height < 100 || height > 230 ||
-    [b,w,h].some(v => !Number.isFinite(v) || v < 30 || v > 300)
-  ) {
-    result.textContent = "Introduce medidas válidas en centímetros.";
+  if(height<100||height>230||
+    [b,w,h].some(v=>!Number.isFinite(v)||v<30||v>300)){
+    out.textContent='Introduce medidas válidas en centímetros.';
     return;
   }
 
-  let shape;
-  let advice;
-
-  if (h > b * 1.08) {
-    shape = "Triángulo";
-    advice = "Prueba pantalones rectos, escotes cuadrados y tops estructurados.";
-  } else if (b > h * 1.08) {
-    shape = "Triángulo invertido";
-    advice = "Experimenta con pantalones amplios y faldas con movimiento.";
-  } else if (w <= Math.min(b,h) * 0.78) {
-    shape = "Reloj de arena";
-    advice = "Prueba prendas entalladas, tiros altos y cortes con cintura definida.";
-  } else {
-    shape = "Silueta equilibrada";
-    advice = "Experimenta con capas, cortes diagonales y prendas estructuradas.";
+  let shape,advice;
+  if(h>b*1.08){
+    shape='Triángulo';
+    advice='Experimenta con escotes cuadrados, tops estructurados y pantalones rectos.';
+  }else if(b>h*1.08){
+    shape='Triángulo invertido';
+    advice='Prueba pantalones amplios y faldas con movimiento.';
+  }else if(w<=Math.min(b,h)*.78){
+    shape='Reloj de arena';
+    advice='Explora prendas entalladas, cintura definida y pantalones de tiro alto.';
+  }else{
+    shape='Silueta equilibrada';
+    advice='Experimenta con cortes diagonales, capas y prendas estructuradas.';
   }
 
-  const looks = {
-    "Oficina": "Chaleco entallado, pantalón sastre y zapatos de punta fina.",
-    "Fiesta": "Top estructurado, pantalón negro amplio y accesorios metálicos.",
-    "Casual": "Jeans de tiro alto, top ajustado y zapatillas.",
-    "Cita": "Vestido asimétrico, bolso pequeño y accesorios delicados.",
-    "Deportivo": "Leggings cómodos, camiseta deportiva y zapatillas."
-  };
+  body={height,bust:b,waist:w,hips:h,shape,advice};
+  store('body',body);
 
-  result.innerHTML = `
-    <small>TU PERFIL REGIA</small>
+  out.innerHTML=`
+    <div class="status">ANÁLISIS ORIENTATIVO COMPLETADO</div>
     <h2>${shape}</h2>
     <p>${advice}</p>
-    <h3>Tu estilo</h3>
-    <p>${style}</p>
-    <h3>Look de ${occasion}</h3>
-    <p>${looks[occasion]}</p>
-    <small>
-      Clasificación orientativa basada en medidas manuales.
-      Recomendaciones experimentales por ocasión.
-    </small>
+    <p>Relación cintura/cadera: ${(w/h).toFixed(2)}</p>
+    <small>Resultado basado en medidas manuales, no en mediciones de la fotografía.</small>
   `;
 }
+
+let pose;
+const canvas=$('canvas');
+const ctx=canvas.getContext('2d');
+const scan=$('scanResult');
+
+try{
+  pose=new Pose({
+    locateFile:file=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/'+file
+  });
+
+  pose.setOptions({
+    modelComplexity:1,
+    smoothLandmarks:false,
+    enableSegmentation:false,
+    minDetectionConfidence:.5
+  });
+
+  pose.onResults(results=>{
+    canvas.width=results.image.width;
+    canvas.height=results.image.height;
+    ctx.drawImage(results.image,0,0);
+
+    if(!results.poseLandmarks){
+      scan.textContent='No detectamos una postura clara. Prueba otra fotografía.';
+      return;
+    }
+
+    const p=results.poseLandmarks;
+
+    drawConnectors(ctx,p,POSE_CONNECTIONS,{
+      color:'#ffd9ec',lineWidth:3
+    });
+
+    drawLandmarks(ctx,p,{
+      color:'#d9a9bc',lineWidth:1,radius:3
+    });
+
+    const complete=[11,12,23,24,25,26,27,28].every(i=>
+      p[i].visibility>.6&&p[i].x>0&&p[i].x<1&&p[i].y>0&&p[i].y<1
+    );
+
+    scan.textContent=complete
+      ?'MIRROR SCAN COMPLETADO — Detectamos los puntos principales de tu postura.'
+      :'ESCANEO PARCIAL — Recomendamos una fotografía de cuerpo completo.';
+  });
+}catch(e){
+  scan.hidden=false;
+  scan.textContent='Escáner no disponible. Puedes utilizar tus medidas manuales.';
+}
+
+$('photo').addEventListener('change',event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  scan.hidden=false;
+  scan.textContent='Analizando tu reflejo...';
+
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+
+  img.onload=async()=>{
+    canvas.hidden=false;
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
+    ctx.drawImage(img,0,0);
+    try{
+      if(!pose)throw new Error();
+      await pose.send({image:img});
+    }catch(e){
+      scan.textContent='No fue posible completar el escaneo.';
+    }finally{URL.revokeObjectURL(url)}
+  };
+  img.onerror=()=>{
+    scan.textContent='No se pudo abrir la fotografía.';
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+});
+
+const wardrobe={
+  Oficina:[
+    ['Executive Muse','Camisa marfil, pantalón sastre borgoña y zapatos de punta fina.','suit','#783b60'],
+    ['Power Chic','Chaleco entallado y pantalón amplio del mismo tono.','suit','#302b36'],
+    ['Office Glam','Blusa satinada y falda midi estructurada.','dress','#a86c83'],
+    ['Modern Authority','Blazer definido, top liso y pantalón recto.','suit','#a69a8d']
+  ],
+  Fiesta:[
+    ['Midnight Muse','Top estructurado borgoña y pantalón negro amplio.','suit','#783b60'],
+    ['Dark Glam','Vestido negro asimétrico y accesorios metálicos.','dress','#25212b'],
+    ['Cherry Night','Falda satinada cereza y top entallado.','dress','#922d4e'],
+    ['After Hours','Enterizo negro y accesorios dorados.','suit','#19171e']
+  ],
+  Cita:[
+    ['Soft Power','Vestido cruzado y accesorios delicados.','dress','#a86c83'],
+    ['Velvet Muse','Top satinado y pantalón oscuro.','suit','#541e35'],
+    ['Romantic Edge','Falda midi y blusa de escote cuadrado.','dress','#a49b92'],
+    ['Modern Romance','Vestido asimétrico y bolso pequeño.','dress','#783b60']
+  ],
+  Casual:[
+    ['Off Duty','Jeans rectos, top liso y zapatillas.','suit','#53647b'],
+    ['City Muse','Pantalón amplio y camiseta estructurada.','suit','#a69a8d'],
+    ['Weekend Chic','Vestido sencillo y chaqueta ligera.','dress','#783b60'],
+    ['Street Icon','Pantalón cargo y top corto.','suit','#555b4e']
+  ],
+  Deportivo:[
+    ['Active Muse','Leggings y camiseta deportiva.','suit','#302b36'],
+    ['Studio Mode','Conjunto deportivo monocromático.','suit','#783b60'],
+    ['Motion','Joggers y top deportivo.','suit','#74717a'],
+    ['Power Move','Short deportivo y camiseta transpirable.','suit','#a86c83']
+  ]
+};
+
+function art(type,color){
+  const shape=type==='dress'
+    ?'<path d="M78 30 L94 18 L110 30 L128 65 L112 75 L106 54 L105 90 L136 165 H52 L83 90 L82 54 L76 75 L60 65Z"/>'
+    :'<path d="M75 25 L94 18 L113 25 L132 65 L118 75 L108 50 L110 86 H78 L80 50 L70 75 L56 65Z"/><path d="M77 93 H111 L122 170 H99 L94 118 L89 170 H66Z"/>';
+  return `<svg viewBox="0 0 188 190">
+    <g fill="${color}" stroke="#d9a9bc" stroke-width="1.2">${shape}</g>
+    <path d="M94 18 V86" stroke="#d9a9bc" opacity=".5"/>
+  </svg>`;
+}
+
+function generateLooks(){
+  saveDNA();
+  let items=wardrobe[$('occasion').value].map((x,i)=>({
+    id:$('occasion').value+i,
+    name:x[0],description:x[1],type:x[2],color:x[3]
+  }));
+
+  items=items.map(item=>{
+    let extra='';
+    if(dna.styles.includes('Gótica'))
+      extra+=' Accesorios negros y detalles metálicos.';
+    else if(dna.styles.includes('Glamour'))
+      extra+=' Incorpora un accesorio brillante.';
+    else if(dna.styles.includes('Minimalista'))
+      extra+=' Mantén una paleta de pocos colores.';
+    else if(dna.styles.includes('Baddie'))
+      extra+=' Añade un accesorio llamativo y moderno.';
+
+    if(body.shape==='Reloj de arena')
+      extra+=' Puedes definir la cintura.';
+    else if(body.shape==='Triángulo invertido')
+      extra+=' Prueba volumen en la parte inferior.';
+    else if(body.shape==='Triángulo')
+      extra+=' Experimenta con detalles en el escote.';
+
+    if(dna.budget==='Económico')
+      extra+=' Prioriza prendas que ya tengas.';
+
+    return {...item,description:item.description+extra};
+  });
+
+  renderLooks($('lookGrid'),items,false);
+}
+
+function renderLooks(container,items,isFavorite){
+  container.innerHTML='';
+  if(!items.length){
+    container.textContent='Tu colección está esperando su primer look.';
+    return;
+  }
+
+  items.forEach(item=>{
+    const card=document.createElement('article');
+    card.className='look';
+
+    const visual=document.createElement('div');
+    visual.className='look-art';
+    visual.innerHTML=art(item.type,item.color);
+
+    const info=document.createElement('div');
+    info.className='look-info';
+
+    const title=document.createElement('h3');
+    title.textContent=item.name;
+    const desc=document.createElement('p');
+    desc.textContent=item.description;
+
+    const btn=document.createElement('button');
+    const saved=favorites.some(f=>f.id===item.id);
+    btn.textContent=isFavorite?'Eliminar':saved?'Guardado':'Guardar look';
+
+    btn.onclick=()=>{
+      if(isFavorite){
+        favorites=favorites.filter(f=>f.id!==item.id);
+        store('favorites',favorites);
+        renderFavorites();
+      }else{
+        if(!favorites.some(f=>f.id===item.id))favorites.push(item);
+        const ok=store('favorites',favorites);
+        btn.textContent=ok?'Guardado':'Guardado en sesión';
+      }
+    };
+
+    info.append(title,desc,btn);
+    card.append(visual,info);
+    container.appendChild(card);
+  });
+}
+
+function renderFavorites(){
+  renderLooks($('favoriteGrid'),favorites,true);
+}
+
+function saveProfile(){
+  profile.name=$('name').value.trim();
+  store('profile',profile);
+  renderProfile();
+}
+
+function renderProfile(){
+  $('name').value=profile.name||'';
+  $('profileResult').textContent=
+    (profile.name||'Tu perfil')+' · '+
+    (body.shape||'Proporciones pendientes')+' · '+
+    (dna.styles.join(', ')||'ADN pendiente');
+}
+
+function clearData(){
+  if(!confirm('¿Eliminar tus medidas, preferencias y favoritos?'))return;
+  ['profile','dna','body','favorites'].forEach(k=>{
+    localStorage.removeItem('regia_'+k);
+  });
+  location.reload();
+}
+
+['height','bust','waist','hips'].forEach(k=>{
+  if(body[k])$(k).value=body[k];
+});
+['goal','sensual','formal','budget'].forEach(k=>{
+  if(dna[k]!==undefined)$(k).value=dna[k];
+});
+
+renderProfile();
 </script>
 
 </body>
