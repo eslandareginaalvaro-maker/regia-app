@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGIA | The Fitting Room</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#160F19;
+  --rose:#D9A9BC;
+  --wine:#541E35;
+  --purple:#783B60;
+  --white:#FFF9F5;
+  --muted:#B5A2B2;
+}
+
+* {box-sizing:border-box;}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#49233F,var(--bg) 60%);
+  color:var(--white);
+  font-family:Manrope,sans-serif;
+}
+
+main {
+  max-width:850px;
+  margin:auto;
+  padding:25px 20px 70px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+a {color:var(--rose);text-decoration:none;}
+
+.logo {
+  font-family:"Cormorant Garamond",serif;
+  font-size:32px;
+  letter-spacing:8px;
+}
+
+.hero {
+  text-align:center;
+  padding:45px 0 25px;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:5px;
+  color:var(--rose);
+}
+
+h1 {
+  font-family:"Cormorant Garamond",serif;
+  font-weight:400;
+  font-size:clamp(42px,8vw,65px);
+  line-height:1;
+  margin:20px 0;
+}
+
+h2 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  font-weight:500;
+}
+
+p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.panel {
+  background:#FFFFFF06;
+  border:1px solid #D9A9BC30;
+  border-radius:24px;
+  padding:22px;
+  margin:20px 0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.upload {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:3/4;
+  border:1px dashed #D9A9BC70;
+  border-radius:18px;
+  overflow:hidden;
+  background:#160F1960;
+  cursor:pointer;
+  text-align:center;
+  padding:12px;
+}
+
+.upload img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:var(--bg);
+}
+
+.upload input {display:none;}
+
+.plus {
+  font-size:38px;
+  color:var(--rose);
+  font-weight:400;
+}
+
+.small {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+label.field {
+  display:block;
+  font-size:12px;
+  color:var(--rose);
+  margin:20px 0 8px;
+}
+
+select {
+  width:100%;
+  padding:15px;
+  background:#251827;
+  color:var(--white);
+  border:1px solid #D9A9BC40;
+  border-radius:12px;
+  font-family:inherit;
+}
+
+button,.primary {
+  display:block;
+  width:100%;
+  padding:17px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#783B60,#D9A9BC);
+  color:#160F19;
+  font-family:inherit;
+  font-weight:700;
+  text-align:center;
+  cursor:pointer;
+  margin-top:18px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.secondary {
+  background:transparent;
+  border:1px solid #D9A9BC60;
+  color:var(--rose);
+}
+
+.notice {
+  font-size:11px;
+  color:var(--muted);
+  padding:14px;
+  border-left:2px solid var(--rose);
+  background:#FFFFFF05;
+  line-height:1.8;
+  margin:15px 0;
+}
+
+.compare {
+  position:relative;
+  aspect-ratio:3/4;
+  max-width:420px;
+  margin:auto;
+  overflow:hidden;
+  border-radius:18px;
+  background:#211522;
+}
+
+.compare img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+#after {
+  clip-path:inset(0 0 0 50%);
+}
+
+#line {
+  position:absolute;
+  left:50%;
+  top:0;
+  height:100%;
+  width:2px;
+  background:var(--rose);
+}
+
+#line:after {
+  content:"↔";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:var(--rose);
+  color:var(--bg);
+  padding:10px;
+  border-radius:50%;
+}
+
+input[type=range] {
+  width:100%;
+  accent-color:var(--rose);
+  margin:20px 0;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.gallery img {
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.gallery button {
+  padding:10px;
+  margin:6px 0;
+}
+
+.hidden {display:none!important;}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  padding:25px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <a href="index.html">← Volver</a>
+  <div class="logo">REGIA</div>
+  <span>0.6</span>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">YOUR PRIVATE ATELIER</div>
+  <h1>The Fitting<br><i>Room.</i></h1>
+  <p>Tu reflejo. Infinitas posibilidades.</p>
+</section>
+
+<section class="panel">
+  <div class="eyebrow">01 — YOUR MIRROR</div>
+  <h2>Descubre tu próximo look</h2>
+
+  <div class="grid">
+    <label class="upload">
+      <span class="plus">+</span>
+      Tu fotografía
+      <span class="small">Cuerpo completo</span>
+      <input type="file" accept="image/*" id="personFile">
+      <img id="personPreview" class="hidden">
+    </label>
+
+    <label class="upload">
+      <span class="plus">+</span>
+      Tu prenda
+      <span class="small">Elige lo que deseas probar</span>
+      <input type="file" accept="image/*" id="garmentFile">
+      <img id="garmentPreview" class="hidden">
+    </label>
+  </div>
+
+  <label class="field">Categoría de la prenda</label>
+  <select id="category">
+    <option value="one-pieces">Vestidos y enterizos</option>
+    <option value="tops">Blusas y chaquetas</option>
+    <option value="bottoms">Pantalones y faldas</option>
+  </select>
+
+  <label class="field">Presentación de la prenda</label>
+  <select id="photoType">
+    <option value="flat-lay">Prenda sola</option>
+    <option value="model">Prenda sobre una modelo</option>
+  </select>
+
+  <label class="field">Calidad de generación</label>
+  <select id="quality">
+    <option value="15">Rápido</option>
+    <option value="20">Equilibrado</option>
+    <option value="30">Premium</option>
+  </select>
+
+  <button onclick="openStudio()">
+    ABRIR ESTUDIO DE IA
+  </button>
+
+  <div class="notice">
+    Versión experimental. La generación se realiza
+    en un estudio externo. Debes cargar allí tus
+    fotografías y descargar el resultado.
+    La conexión automática todavía no está disponible.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="eyebrow">02 — THE TRANSFORMATION</div>
+  <h2>Tu reflejo reinventado</h2>
+
+  <label class="upload" id="resultUpload"
+         style="aspect-ratio:3/2">
+    <span class="plus">+</span>
+    Importar simulación
+    <span class="small">Selecciona el resultado generado</span>
+    <input type="file" accept="image/*" id="resultFile">
+  </label>
+
+  <div id="comparison" class="hidden">
+    <div class="compare">
+      <img id="before">
+      <img id="after">
+      <div id="line"></div>
+    </div>
+
+    <input type="range" min="0" max="100"
+           value="50" id="slider">
+
+    <div style="display:flex;justify-content:space-between">
+      <span class="small">ANTES</span>
+      <span class="small">DESPUÉS</span>
+    </div>
+
+    <button onclick="saveLook()">
+      GUARDAR EN MI COLECCIÓN
+    </button>
+
+    <button class="secondary" onclick="downloadLook()">
+      DESCARGAR MI LOOK
+    </button>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="eyebrow">03 — PRIVATE COLLECTION</div>
+  <h2>Mis looks favoritos</h2>
+  <div class="gallery" id="gallery"></div>
+  <p id="empty">Tu colección comienza aquí.</p>
+</section>
+
+<footer>REGIA — EL PODER DE SER TÚ.</footer>
+</main>
+
+<script>
+let person = "";
+let garment = "";
+let result = "";
+
+function readImage(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => callback(reader.result);
+  reader.readAsDataURL(file);
+}
+
+document.getElementById("personFile").onchange = e => {
+  readImage(e.target.files[0], data => {
+    person = data;
+    const img = document.getElementById("personPreview");
+    img.src = data;
+    img.classList.remove("hidden");
+    updateComparison();
+  });
+};
+
+document.getElementById("garmentFile").onchange = e => {
+  readImage(e.target.files[0], data => {
+    garment = data;
+    const img = document.getElementById("garmentPreview");
+    img.src = data;
+    img.classList.remove("hidden");
+  });
+};
+
+document.getElementById("resultFile").onchange = e => {
+  readImage(e.target.files[0], data => {
+    result = data;
+    updateComparison();
+  });
+};
+
+function updateComparison() {
+  if (!person || !result) return;
+  document.getElementById("before").src = person;
+  document.getElementById("after").src = result;
+  document.getElementById("comparison")
+    .classList.remove("hidden");
+}
+
+document.getElementById("slider").oninput = e => {
+  const v = e.target.value;
+  document.getElementById("after").style.clipPath =
+    `inset(0 0 0 ${v}%)`;
+  document.getElementById("line").style.left = v + "%";
+};
+
+function openStudio() {
+  if (!person || !garment) {
+    alert("Selecciona tu fotografía y una prenda.");
+    return;
+  }
+
+  alert(
+    "En Colab, carga las mismas fotografías y selecciona " +
+    "la categoría y calidad correspondientes. " +
+    "Después importa aquí el resultado."
+  );
+
+  window.open(
+    "https://colab.research.google.com/drive/1NTSkKmyIQLuFyNaDVOyFh3p_LNRe0M5L",
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+function getLooks() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("regia_fit_collection") || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveLook() {
+  if (!result) return;
+
+  const img = new Image();
+
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 800 / Math.max(img.width,img.height));
+
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+
+    canvas.getContext("2d").drawImage(
+      img, 0, 0, canvas.width, canvas.height
+    );
+
+    const looks = getLooks();
+    looks.unshift(canvas.toDataURL("image/jpeg",0.82));
+
+    try {
+      localStorage.setItem(
+        "regia_fit_collection",
+        JSON.stringify(looks)
+      );
+      renderGallery();
+      alert("Look guardado en tu colección.");
+    } catch {
+      alert("Almacenamiento lleno. Descarga tu look o elimina otros.");
+    }
+  };
+
+  img.src = result;
+}
+
+function downloadLook() {
+  if (!result) return;
+  const a = document.createElement("a");
+  a.href = result;
+  a.download = "REGIA-FIT-" + Date.now();
+  a.click();
+}
+
+function removeLook(index) {
+  const looks = getLooks();
+  looks.splice(index,1);
+  localStorage.setItem(
+    "regia_fit_collection",
+    JSON.stringify(looks)
+  );
+  renderGallery();
+}
+
+function renderGallery() {
+  const looks = getLooks();
+  const gallery = document.getElementById("gallery");
+  gallery.replaceChildren();
+
+  document.getElementById("empty").style.display =
+    looks.length ? "none" : "block";
+
+  looks.forEach((src,index) => {
+    const item = document.createElement("div");
+    const img = document.createElement("img");
+    img.src = src;
+
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = "Eliminar";
+    button.onclick = () => removeLook(index);
+
+    item.append(img,button);
+    gallery.append(item);
+  });
+}
+
+renderGallery();
+</script>
+</body>
+</html>
