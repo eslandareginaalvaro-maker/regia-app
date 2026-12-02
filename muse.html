@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGIA | The Style Atelier</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#160F19;
+ --rose:#D9A9BC;
+ --wine:#541E35;
+ --purple:#783B60;
+ --white:#FFF9F5;
+ --muted:#B5A2B2;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ color:var(--white);
+ background:radial-gradient(ellipse at top,#49233F,var(--bg) 55%);
+ min-height:100vh;
+ font-family:Manrope,sans-serif;
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 18px 70px;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+a{
+ color:var(--rose);
+ text-decoration:none;
+}
+
+.logo{
+ font-family:"Cormorant Garamond",serif;
+ font-size:34px;
+ letter-spacing:8px;
+}
+
+.hero{
+ text-align:center;
+ padding:45px 0 30px;
+}
+
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--rose);
+}
+
+h1{
+ font-family:"Cormorant Garamond",serif;
+ font-size:clamp(48px,9vw,78px);
+ font-weight:400;
+ line-height:.95;
+ margin:22px 0;
+}
+
+h2,h3{
+ font-family:"Cormorant Garamond",serif;
+ font-weight:500;
+}
+
+h2{font-size:32px}
+h3{font-size:30px;margin:10px 0}
+
+p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.panel{
+ background:#FFFFFF06;
+ border:1px solid #D9A9BC30;
+ border-radius:24px;
+ padding:20px;
+ margin-bottom:22px;
+}
+
+label{
+ display:block;
+ color:var(--rose);
+ font-size:11px;
+ margin:15px 0 8px;
+}
+
+select{
+ width:100%;
+ padding:14px;
+ background:#251827;
+ color:var(--white);
+ border:1px solid #D9A9BC40;
+ border-radius:12px;
+ font-family:inherit;
+}
+
+.filters{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+button,.button{
+ display:block;
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(120deg,#783B60,#D9A9BC);
+ color:#160F19;
+ font-weight:700;
+ font-family:inherit;
+ font-size:11px;
+ letter-spacing:1px;
+ text-align:center;
+ cursor:pointer;
+ margin-top:12px;
+}
+
+.secondary{
+ background:transparent;
+ color:var(--rose);
+ border:1px solid #D9A9BC60;
+}
+
+.collection{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+
+.look{
+ overflow:hidden;
+ border-radius:20px;
+ background:#251827;
+ border:1px solid #D9A9BC25;
+}
+
+.cover{
+ aspect-ratio:3/4;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#541E35,#160F19);
+ overflow:hidden;
+}
+
+.cover img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ position:absolute;
+ inset:0;
+}
+
+.cover-text{
+ text-align:center;
+ padding:15px;
+ font-family:"Cormorant Garamond",serif;
+ font-size:30px;
+}
+
+.cover input{display:none}
+
+.photo-label{
+ position:absolute;
+ bottom:10px;
+ left:10px;
+ right:10px;
+ padding:10px;
+ margin:0;
+ background:#160F19DD;
+ color:var(--white);
+ border-radius:10px;
+ text-align:center;
+ cursor:pointer;
+ font-size:10px;
+}
+
+.content{padding:16px}
+
+.tag{
+ display:inline-block;
+ color:var(--rose);
+ border:1px solid #D9A9BC40;
+ border-radius:30px;
+ padding:6px 9px;
+ font-size:9px;
+ margin:3px 2px;
+}
+
+.palette{
+ display:flex;
+ gap:7px;
+ margin:14px 0;
+}
+
+.swatch{
+ width:24px;
+ height:24px;
+ border-radius:50%;
+ border:1px solid #FFFFFF30;
+}
+
+.item{
+ padding:11px 0;
+ border-bottom:1px solid #FFFFFF12;
+ font-size:12px;
+}
+
+.item a{
+ display:block;
+ margin-top:6px;
+ font-size:10px;
+}
+
+.notice{
+ color:var(--muted);
+ font-size:11px;
+ border-left:2px solid var(--rose);
+ padding:12px;
+ line-height:1.8;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--muted);
+}
+
+@media(max-width:600px){
+ .collection{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+ <a href="index.html">← Volver</a>
+ <div class="logo">REGIA</div>
+ <span>0.6</span>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR PERSONAL STYLIST</div>
+ <h1>The Style<br><i>Atelier.</i></h1>
+ <p>No sigas tendencias. Encuentra tu identidad.</p>
+</section>
+
+<section class="panel">
+ <div class="eyebrow">01 — STYLE DNA</div>
+ <h2>Diseñemos tu próximo look</h2>
+
+ <div class="filters">
+
+  <div>
+   <label>OCASIÓN</label>
+   <select id="occasion">
+    <option value="office">Oficina</option>
+    <option value="party">Fiesta</option>
+    <option value="casual">Casual</option>
+    <option value="date">Cita romántica</option>
+    <option value="event">Evento especial</option>
+    <option value="sport">Deportivo</option>
+    <option value="travel">Viajes</option>
+    <option value="home">Casa</option>
+   </select>
+  </div>
+
+  <div>
+   <label>ESTILO</label>
+   <select id="style">
+    <option value="all">Todos</option>
+    <option value="baddie">Baddie</option>
+    <option value="elegant">Elegante</option>
+    <option value="glam">Glamour</option>
+    <option value="minimal">Minimalista</option>
+    <option value="modern">Moderno</option>
+   </select>
+  </div>
+
+  <div>
+   <label>PRESUPUESTO OBJETIVO</label>
+   <select id="budget">
+    <option value="30">Hasta $30</option>
+    <option value="60">Hasta $60</option>
+    <option value="100">Hasta $100</option>
+    <option value="200">Hasta $200</option>
+   </select>
+  </div>
+
+  <div>
+   <label>OBJETIVO VISUAL</label>
+   <select id="goal">
+    <option value="waist">Definir cintura</option>
+    <option value="legs">Alargar visualmente piernas</option>
+    <option value="comfort">Priorizar comodidad</option>
+    <option value="balance">Equilibrar proporciones</option>
+   </select>
+  </div>
+
+ </div>
+
+ <button onclick="recommend()">
+  DESCUBRIR MIS LOOKS
+ </button>
+</section>
+
+<section>
+ <div class="eyebrow">02 — CURATED FOR YOU</div>
+ <h2>Tu colección personalizada</h2>
+ <p id="summary"></p>
+ <div class="collection" id="collection"></div>
+</section>
+
+<section class="panel" style="margin-top:25px">
+ <div class="eyebrow">03 — YOUR PRIVATE COLLECTION</div>
+ <h2>Mis favoritos</h2>
+ <div id="favorites"></div>
+</section>
+
+<div class="notice">
+ Colección editorial experimental. Los enlaces permiten
+ buscar prendas en Ecuador. Los presupuestos son objetivos,
+ no precios verificados. Puedes añadir fotografías de
+ referencia desde tu dispositivo.
+</div>
+
+<footer>REGIA — EL PODER DE SER TÚ.</footer>
+</main>
+
+<script>
+
+const looks = [
+
+{
+ id:1,
+ name:"Corporate Baddie",
+ occasion:"office",
+ style:"baddie",
+ colors:["#FFFFFF","#18243C","#C8A36C"],
+ description:"Una silueta definida, moderna y femenina.",
+ pieces:[
+ "Camisa blanca entallada",
+ "Pantalón azul marino de tiro alto y pierna ancha",
+ "Tacones negros",
+ "Accesorios dorados"
+ ]
+},
+
+{
+ id:2,
+ name:"Power Chic",
+ occasion:"office",
+ style:"elegant",
+ colors:["#541E35","#783B60","#E9D6C6"],
+ description:"Sastrería sofisticada con personalidad.",
+ pieces:[
+ "Blazer vino entallado",
+ "Pantalón de vestir borgoña",
+ "Top marfil",
+ "Zapatos nude"
+ ]
+},
+
+{
+ id:3,
+ name:"Office Glam",
+ occasion:"office",
+ style:"glam",
+ colors:["#151515","#E4C9BA","#C8A36C"],
+ description:"Elegancia femenina con detalles de glamour.",
+ pieces:[
+ "Blusa satinada champagne",
+ "Falda midi negra",
+ "Tacones de punta",
+ "Aretes dorados"
+ ]
+},
+
+{
+ id:4,
+ name:"Executive Muse",
+ occasion:"office",
+ style:"minimal",
+ colors:["#C8B49A","#EFE4D5","#493A30"],
+ description:"Una propuesta limpia y de apariencia premium.",
+ pieces:[
+ "Chaleco sastre beige",
+ "Pantalón beige de pierna ancha",
+ "Bolso estructurado café",
+ "Zapatos neutros"
+ ]
+},
+
+{
+ id:5,
+ name:"Midnight Baddie",
+ occasion:"party",
+ style:"baddie",
+ colors:["#151515","#541E35","#C8A36C"],
+ description:"Un conjunto nocturno de alto impacto.",
+ pieces:[
+ "Corset borgoña",
+ "Pantalón negro de tiro alto",
+ "Sandalias negras",
+ "Bolso pequeño"
+ ]
+},
+
+{
+ id:6,
+ name:"Dark Glam",
+ occasion:"party",
+ style:"glam",
+ colors:["#111111","#AAAAAA"],
+ description:"Una silueta asimétrica y sofisticada.",
+ pieces:[
+ "Vestido negro asimétrico",
+ "Tacones plateados",
+ "Aretes largos"
+ ]
+},
+
+{
+ id:7,
+ name:"Cherry Night",
+ occasion:"party",
+ style:"modern",
+ colors:["#791F35","#151515"],
+ description:"Texturas satinadas y contrastes modernos.",
+ pieces:[
+ "Falda satinada color cereza",
+ "Top negro ajustado",
+ "Sandalias de tacón"
+ ]
+},
+
+{
+ id:8,
+ name:"Luxury Night",
+ occasion:"party",
+ style:"elegant",
+ colors:["#151515","#C8A36C"],
+ description:"Elegancia nocturna sin complicaciones.",
+ pieces:[
+ "Enterizo negro",
+ "Cinturón dorado",
+ "Tacones negros"
+ ]
+},
+
+{
+ id:9,
+ name:"City Muse",
+ occasion:"casual",
+ style:"modern",
+ colors:["#56748E","#FFFFFF","#151515"],
+ description:"Un look urbano para todos los días.",
+ pieces:[
+ "Jeans rectos de tiro alto",
+ "Camiseta blanca",
+ "Chaqueta negra",
+ "Zapatillas blancas"
+ ]
+},
+
+{
+ id:10,
+ name:"Soft Romance",
+ occasion:"date",
+ style:"elegant",
+ colors:["#D9A9BC","#F5E5D5"],
+ description:"Femenino, delicado y contemporáneo.",
+ pieces:[
+ "Vestido cruzado rosa",
+ "Sandalias nude",
+ "Bolso pequeño"
+ ]
+},
+
+{
+ id:11,
+ name:"Evening Icon",
+ occasion:"event",
+ style:"glam",
+ colors:["#214A42","#C8A36C"],
+ description:"Una propuesta elegante para ocasiones especiales.",
+ pieces:[
+ "Vestido largo verde esmeralda",
+ "Sandalias doradas",
+ "Bolso de mano"
+ ]
+},
+
+{
+ id:12,
+ name:"Active Muse",
+ occasion:"sport",
+ style:"modern",
+ colors:["#151515","#783B60"],
+ description:"Comodidad y libertad de movimiento.",
+ pieces:[
+ "Leggings deportivos",
+ "Top deportivo",
+ "Chaqueta ligera",
+ "Zapatillas deportivas"
+ ]
+},
+
+{
+ id:13,
+ name:"Airport Chic",
+ occasion:"travel",
+ style:"minimal",
+ colors:["#D4C4B0","#FFFFFF","#493A30"],
+ description:"Comodidad con una estética cuidada.",
+ pieces:[
+ "Pantalón fluido beige",
+ "Camiseta blanca",
+ "Cardigan ligero",
+ "Zapatillas cómodas"
+ ]
+},
+
+{
+ id:14,
+ name:"Soft Living",
+ occasion:"home",
+ style:"minimal",
+ colors:["#D9A9BC","#EFE4D5"],
+ description:"Comodidad sin renunciar al estilo.",
+ pieces:[
+ "Conjunto suave de punto",
+ "Pantalón cómodo",
+ "Pantuflas neutras"
+ ]
+}
+
+];
+
+const goals={
+ waist:"Prueba prendas con cintura marcada y ajustes cómodos.",
+ legs:"Busca líneas verticales, tiro alto y continuidad de color.",
+ comfort:"Prioriza tejidos flexibles y libertad de movimiento.",
+ balance:"Combina volúmenes y proporciones según tu preferencia."
+};
+
+function searchLink(piece){
+ return "https://www.google.com/search?q="+
+ encodeURIComponent(piece+" comprar Ecuador");
+}
+
+function getFavorites(){
+ try{
+  return JSON.parse(
+   localStorage.getItem("regia_muse_favorites")||"[]"
+  );
+ }catch{
+  return [];
+ }
+}
+
+function toggleFavorite(id){
+ let favorites=getFavorites();
+
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+
+ localStorage.setItem(
+  "regia_muse_favorites",
+  JSON.stringify(favorites)
+ );
+
+ recommend();
+}
+
+function loadPhoto(input,id){
+ const file=input.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  const image=document.getElementById("photo-"+id);
+  if(image){
+   image.src=reader.result;
+   image.style.display="block";
+  }
+ };
+
+ reader.readAsDataURL(file);
+}
+
+function recommend(){
+
+ const occasion=document.getElementById("occasion").value;
+ const style=document.getElementById("style").value;
+ const budget=document.getElementById("budget").value;
+ const goal=document.getElementById("goal").value;
+
+ let selected=looks.filter(
+  x=>x.occasion===occasion &&
+  (style==="all"||x.style===style)
+ );
+
+ let fallback=false;
+
+ if(!selected.length){
+  selected=looks.filter(x=>x.occasion===occasion);
+  fallback=true;
+ }
+
+ document.getElementById("summary").textContent=
+  "Presupuesto objetivo: $"+budget+". "+
+  goals[goal]+
+  (fallback?" Mostramos estilos alternativos disponibles.":"");
+
+ const favorites=getFavorites();
+
+ document.getElementById("collection").innerHTML=
+ selected.map(look=>`
+
+ <article class="look">
+
+  <div class="cover">
+
+   <div class="cover-text">
+    <div class="eyebrow">REGIA EDITORIAL</div>
+    ${look.name}
+   </div>
+
+   <img id="photo-${look.id}"
+        alt="Referencia del conjunto"
+        style="display:none">
+
+   <label class="photo-label">
+    + Añadir fotografía de referencia
+    <input type="file" accept="image/*"
+     onchange="loadPhoto(this,${look.id})">
+   </label>
+
+  </div>
+
+  <div class="content">
+
+   <div class="eyebrow">THE REGIA EDIT</div>
+   <h3>${look.name}</h3>
+
+   <p>${look.description}</p>
+
+   <span class="tag">${look.style}</span>
+   <span class="tag">Objetivo: $${budget}</span>
+
+   <div class="palette">
+    ${look.colors.map(color=>
+     `<span class="swatch"
+      style="background:${color}"></span>`
+    ).join("")}
+   </div>
+
+   ${look.pieces.map(piece=>`
+    <div class="item">
+     ${piece}
+     <a href="${searchLink(piece)}"
+        target="_blank"
+        rel="noopener noreferrer">
+      Buscar en Ecuador ↗
+     </a>
+    </div>
+   `).join("")}
+
+   <p>${goals[goal]}</p>
+
+   <a class="button" href="fit.html">
+    ABRIR PROBADOR VIRTUAL
+   </a>
+
+   <button class="secondary"
+    onclick="toggleFavorite(${look.id})">
+    ${favorites.includes(look.id)?
+      "♥ GUARDADO":"♡ GUARDAR LOOK"}
+   </button>
+
+  </div>
+ </article>
+
+ `).join("");
+
+ renderFavorites();
+}
+
+function renderFavorites(){
+
+ const ids=getFavorites();
+
+ const selected=looks.filter(
+  look=>ids.includes(look.id)
+ );
+
+ document.getElementById("favorites").innerHTML=
+ selected.length?
+
+ selected.map(look=>`
+  <div class="item">
+   <h3>${look.name}</h3>
+   <p>${look.pieces.join(" · ")}</p>
+   <button class="secondary"
+    onclick="toggleFavorite(${look.id})">
+    Eliminar de favoritos
+   </button>
+  </div>
+ `).join(""):
+
+ "<p>Todavía no tienes looks guardados.</p>";
+}
+
+recommend();
+
+</script>
+</body>
+</html>
